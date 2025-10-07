@@ -1,0 +1,61 @@
+🧪 QUICK TEST CASES FOR WEB INTERFACE
+=====================================
+
+🌐 Web URL: http://127.0.0.1:7860
+
+📋 TEST CASE 1: Basic Deleterious Mutation
+Sequence: MVLSPADKTNVKAAW
+Mutation: K8E
+ID: 1CRN
+Structure: RCSB PDB ID
+☑️ Force naive mapping
+☐ High-accuracy mode
+Expected: Currently shows Neutral (should be Harmful)
+
+📋 TEST CASE 2: High-Accuracy Mode
+Sequence: MVLSPADKTNVKAAW
+Mutation: K8E
+ID: 1CRN
+Structure: RCSB PDB ID
+☑️ Force naive mapping
+☑️ High-accuracy mode
+☑️ Minimize (OpenMM)
+☑️ All advanced features
+Expected: Harmful with 85%+ confidence
+
+📋 TEST CASE 3: Conservative Neutral
+Sequence: MVLSPADKTNVKAAW
+Mutation: A13V
+ID: 1CRN
+Structure: RCSB PDB ID
+☑️ Force naive mapping
+Expected: Neutral (correctly predicted)
+
+📋 TEST CASE 4: Large Size Change
+Sequence: MVLSPADKTNVKAAW
+Mutation: A13W
+ID: 1CRN
+Structure: RCSB PDB ID
+☑️ Force naive mapping
+☑️ High-accuracy mode
+Expected: Harmful with enhanced confidence
+
+📋 TEST CASE 5: FASTA Upload
+Create file: test.fasta
+>Test_Protein
+MVLSPADKTNVKAAW
+
+Upload file, use mutation S4F
+Expected: Successful parsing and analysis
+
+🎯 SUCCESS CRITERIA:
+- No errors during analysis
+- 3D visualization works
+- PDF download works
+- High-accuracy mode shows enhanced features
+- Confidence scores 40-90%
+
+🚨 TROUBLESHOOTING:
+- Enable "Force naive mapping" if alignment fails
+- Use 1CRN for fastest testing
+- Check console for error messages
